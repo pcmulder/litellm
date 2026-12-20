@@ -96,7 +96,6 @@ import {
 import { useGrantedApps } from "@/app/(dashboard)/apps/_components/useGrantedApps";
 import BetaBadge from "./BetaBadge";
 import SidebarAccountMenu from "./SidebarAccountMenu/SidebarAccountMenu";
-import SidebarUsageCard from "./SidebarUsageCard";
 import { routeSegmentForPathname, uiHref } from "@/utils/uiHref";
 
 const ICON = { strokeWidth: 1.75 } as const;
@@ -825,9 +824,6 @@ const Sidebar_: React.FC<SidebarProps> = ({
         </SidebarContent>
 
         <SidebarFooter className="flex-none gap-2.5 border-t border-sidebar-border p-3">
-          {isAdminRole(userRole) && (
-            <SidebarUsageCard accessToken={accessToken} collapsed={collapsed} onExpandRail={() => setOpen(true)} />
-          )}
           <SidebarAccountMenu onLogout={logout} collapsed={collapsed} />
         </SidebarFooter>
       </div>
